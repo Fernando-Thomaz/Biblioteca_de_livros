@@ -2,47 +2,45 @@ import json
 import os
 
 livros = []
-livro = {}
-
-
 
 while True:
     try:
         # função
-        def listas():
-            global livros
-            with open(fr'C:\GIT\Logica_de_programacao_aulas\aula09\banco.json','r') as f:
-                livros = json.load(f)
-
         def cadastrar_livro():
             global livros, livro
             livro = input('informe o nome do livro: ').strip().title()
             livros.append(livro)
-            with open(fr'C:\GIT\Logica_de_programacao_aulas\aula09\banco.json','w') as f:
+            with open(fr'banco.json','w') as f:
                 json.dump(livros,f)
             print('Livro cadastrado com sucesso')
+            input('Prssione ENTER para continuar')
 
         def atualizar_livro():
             print(livros)
             livro_escolhido = int(input('Digite a posição do livro que você quer trocar: '))
             livro_de_troca = input('Digite o livro que quer adicionar: ')
             livros[livro_escolhido-1] = livro_de_troca
-            with open(fr'C:\GIT\Logica_de_programacao_aulas\aula09\banco.json','w') as f:
-                json.dump('livros',f)
+            with open(fr'banco.json','w') as f:
+                json.dump(livros,f)
             print('Livro alterado com sucesso!')
+            input('Prssione ENTER para continuar')
 
         def listar_livro():
             global livros
+            with open(fr'banco.json','r') as f:
+                livros = json.load(f)
             print(livros)
+            input('Prssione ENTER para continuar')
 
         def excluir_livro():
             global livros
             print(livros)
             excluido = int(input('Escolha o numero do livro que você quer excluir: '))
             del livros[excluido-1]
-            with open(fr'C:\GIT\Logica_de_programacao_aulas\aula09\banco.json','w') as f:
+            with open(fr'banco.json','w') as f:
                 json.dump(livros,f)
             print('Livro excluido com sucesso!')
+            input('Prssione ENTER para continuar')
 
         def menu():
             # menu
@@ -53,7 +51,7 @@ while True:
             print('4 - Excluir livro')
             print('5 - Sair')
 
-        listas()
+        os.system('cls' if os.name == 'nt' else 'clear')
         menu()
 
         # usuario esccolhe
@@ -78,5 +76,5 @@ while True:
                 break
     
     except Exception as e:
-        print(f'Error {e}')
+        print(f'Error: {e}')
         continue
